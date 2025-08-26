@@ -1,23 +1,34 @@
-import logo from './logo.svg';
 import './App.css';
+import CreateTodo from './components/createTodo/createTodo';
+import Todo from './components/todo/todo';
+import useTodos from './hooks/useTodos';
 
 function App() {
+  const [items, createTodo, checkTodo] = useTodos();
+  let listItems = items.map(item => {
+    return (
+      <Todo
+        id={item.id}
+        title={item.title}
+        isChecked={item.isChecked}
+        onCheck={() => checkTodo(item.id)}
+      ></Todo>
+    );
+  });
+  const onCreateTodoBtnClick = (title) => {
+    createTodo({
+      title: title,
+      isChecked: false
+    });
+  }
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <CreateTodo
+        onCreate={onCreateTodoBtnClick}
+      ></CreateTodo>
+      <div className="todoContainer">
+        {listItems}
+      </div>
     </div>
   );
 }

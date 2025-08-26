@@ -1,0 +1,5 @@
+#create-todo-input-box {
+    background-color: transparent;
+    color: white;
+    font-size: calc(10px + 2vmin);
+}
